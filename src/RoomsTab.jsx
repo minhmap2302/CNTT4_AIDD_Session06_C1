@@ -37,16 +37,21 @@ export default function RoomsTab({onBookRoom}) {
 
   return (
     <div>
+      <h2 className="screen-title">Phòng họp</h2>
       <div className="filter-row">
-        <label>
-          Chọn ngày:&nbsp;
-          <input
-            type="date"
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
-          />
+        <label className="filter-label">
+          Chọn ngày:
+          <span className="filter-date-display" onClick={() => document.getElementById('room-date-picker').showPicker?.()}>
+            {formatDate(date)}
+            <input
+              id="room-date-picker"
+              type="date"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              className="filter-date-input"
+            />
+          </span>
         </label>
-        <span className="filter-date-display">{formatDate(date)}</span>
       </div>
 
       <div className="card-grid">

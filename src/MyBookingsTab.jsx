@@ -33,6 +33,7 @@ export default function MyBookingsTab() {
 
   return (
     <div>
+      <h2 className="screen-title">Lịch của tôi</h2>
       {bookings.length === 0 ? (
         <p>Chưa có lịch đặt nào.</p>
       ) : (

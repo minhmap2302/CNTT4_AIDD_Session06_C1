@@ -142,3 +142,53 @@ Server hiện tại chỉ có `GET /api/rooms` và đây là trạng thái đún
 
 > Nguồn: [REST API conventions – read-only resource](https://restfulapi.net/http-methods/) —
 > resource chỉ đọc chỉ cần expose GET, không cần POST/PUT/DELETE.
+
+---
+
+## 13. Ngày hiển thị không được phụ thuộc vào locale trình duyệt
+
+Mọi ngày hiển thị ra giao diện phải dùng hàm `formatDate` tự viết trả về `DD/MM/YYYY`,
+không dùng `Date.toLocaleDateString()` không tham số hoặc `<input type="date">` làm nơi
+hiển thị chính vì giá trị hiện trong ô input phụ thuộc vào locale hệ điều hành.
+Khi dùng `<input type="date">` để pick, phải ẩn ô input và hiển thị giá trị `DD/MM/YYYY`
+bằng một phần tử riêng bên ngoài.
+
+> Nguồn: [MDN – `<input type="date">` – Localization](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date#localization) —
+> giá trị hiển thị trong ô date input phụ thuộc locale UA; không nhất quán giữa các hệ điều hành.
+
+---
+
+## 14. Tiêu đề màn hình phải khớp ảnh thiết kế
+
+Mỗi màn có `<h2>` tiêu đề hiển thị bên dưới header:
+- Màn Phòng họp: `<h2>Phòng họp</h2>`
+- Màn Lịch của tôi: `<h2>Lịch của tôi</h2>`
+
+Tiêu đề nằm trong component tương ứng, không đặt trong header chung.
+
+> Nguồn: [MDN – Heading elements](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/Heading_Elements) —
+> `<h2>` đánh dấu tiêu đề cấp hai của từng màn, hỗ trợ accessibility và screen reader.
+
+---
+
+## 15. Thông báo lỗi và thành công dùng class CSS riêng, không dùng chung một class
+
+Thông báo thành công dùng class `.form-message--ok`: nền `#d1fae5`, chữ `#065f46`.
+Thông báo lỗi dùng class `.form-message--err`: nền `#fee2e2`, chữ `#991b1b`.
+Không dùng chung một class cho cả hai trạng thái.
+
+> Nguồn: [WCAG 1.4.1 – Use of Color](https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html) —
+> không được chỉ dùng màu sắc để phân biệt trạng thái; nền + màu chữ kết hợp đủ contrast là cách đúng.
+
+---
+
+## 16. Responsive phải kiểm thử tại 375 px, 480 px và 599 px
+
+Card grid chuyển sang 1 cột dưới 600 px bằng `@media (max-width: 599px)`.
+`auto-fill minmax(280px,1fr)` tự xuống 1 cột ở nhiều viewport nhưng không đảm bảo
+trên mọi browser; media query tường minh là lưới an toàn.
+Padding và font-size header thu nhỏ trên mobile để tránh tràn ngang.
+Kiểm thử bằng DevTools tại đúng 3 kích thước 375 px, 480 px, 599 px trước khi merge.
+
+> Nguồn: [MDN – Media queries](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Using_media_queries) —
+> `max-width: 599px` đảm bảo breakpoint dưới 600 px không phụ thuộc tính toán của `minmax`.

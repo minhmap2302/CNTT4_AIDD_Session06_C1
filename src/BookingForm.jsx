@@ -67,7 +67,11 @@ export default function BookingForm({preselectedRoom, onRoomUsed}) {
         <input type="time" {...field('endTime')} />
       </label>
       <button type="submit" className="btn-primary">Đặt phòng</button>
-      {message && <p className="form-message">{message}</p>}
+      {message && (
+        <p className={message === 'Đã đặt phòng thành công' ? 'form-message--ok' : 'form-message--err'}>
+          {message}
+        </p>
+      )}
     </form>
   );
 }
