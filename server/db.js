@@ -11,6 +11,12 @@ db.exec(`
   );
 `);
 
+// Thêm cột status nếu chưa có (migration an toàn)
+const cols = db.prepare("PRAGMA table_info(bookings)").all();
+if (!cols.some((c) => c.name === 'status')) {
+  db.exec("ALTER TABLE bookings ADD COLUMN status TEXT NOT NULL DEFAULT 'active'");
+}
+
 if (db.prepare('SELECT COUNT(*) AS total FROM rooms').get().total === 0) {
   const addRoom = db.prepare('INSERT INTO rooms (id, name, capacity) VALUES (?, ?, ?)');
   [[1, 'Phòng Sen', 6], [2, 'Phòng Trúc', 10], [3, 'Phòng Mai', 20]].forEach((room) => addRoom.run(...room));
