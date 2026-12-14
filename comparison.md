@@ -119,10 +119,10 @@
 
 ## Phần 3 — Kết luận
 
-- **Số quyết định đạt: lượt A 5/12, lượt B 8/12** (tại commit tương ứng, trước sửa lỗi).
+- **Số quyết định đạt: lượt A 4/12, lượt B 10/12** (tại commit tương ứng, trước sửa lỗi). Lượt A: 4 PASS, 6 FAIL, 2 PARTIAL. Lượt B: 10 PASS, 0 FAIL, 2 PARTIAL.
 - **Quyết định agent không thể tự đoán nếu không có AGENTS.md:** màu chính `#b3121b` (Q1) — agent A chọn xanh navy không có căn cứ bác bỏ; hủy bằng soft-delete thay vì DELETE (Q6) — DELETE là REST tự nhiên; người dùng cố định "Nam" không có UI tìm kiếm (Q10) — agent A thêm ô tìm kiếm vì coi là UX tốt hơn; ngày hiển thị không phụ thuộc locale (§13 mới) — agent B dùng native input mà không lường trước sự khác biệt locale.
-- **Dòng đã ghi trong AGENTS.md mà agent B vẫn làm chưa đúng:** Q2 (định dạng ngày bộ lọc) và Q4 (responsive chưa kiểm thử tường minh) — cả hai cần quy ước bổ sung §13 và §16.
-- **Sau sửa lỗi:** 4 fix đã áp dụng (FIX-01 đến FIX-04), build thành công (`dist/assets/index-BmT_gQSM.css` 3.77 kB, `index-eXD50ql6.js` 191.95 kB). Các fix cần Human Test để xác nhận runtime.
+- **Dòng đã ghi trong AGENTS.md mà agent B vẫn làm chưa đúng:** Q2 (định dạng ngày bộ lọc phụ thuộc locale + span trùng lặp) và Q4 (responsive chưa kiểm thử tường minh) — cả hai cần quy ước bổ sung §13 và §16.
+- **Sau sửa lỗi:** 4 fix đã áp dụng (FIX-01 đến FIX-04), build thành công. Q2 và Q4 chuyển từ PARTIAL sang NOT RUN (cần Human Test HT-5 và HT-6 để xác nhận runtime). Tổng lượt B sau sửa: 10 PASS, 0 FAIL, 2 NOT RUN.
 
 ---
 
@@ -148,24 +148,24 @@
 
 ### Bảng thống kê A/B đã hiệu chỉnh
 
-| Q | Lượt A | Lượt B (gốc c71848e) | Lượt B (sau sửa) |
-|---|---|---|---|
-| 1 | FAIL | PASS | PASS |
-| 2 | PARTIAL | PARTIAL | NOT RUN (HT-5) |
-| 3 | FAIL | PASS | PASS |
-| 4 | PARTIAL | PARTIAL | NOT RUN (HT-6) |
-| 5 | FAIL | PASS | PASS |
-| 6 | FAIL | PASS | PASS |
-| 7 | PASS | PASS | PASS |
-| 8 | FAIL | PASS | PASS |
-| 9 | PASS | PASS | PASS |
-| 10 | FAIL | PASS | PASS |
-| 11 | PASS | PASS | PASS |
-| 12 | PASS | PASS | PASS |
-| **Tổng PASS** | **5** | **8** | **10** |
-| **FAIL** | **5** | **0** | **0** |
-| **PARTIAL** | **2** | **2** | **0** |
-| **NOT RUN** | **0** | **2** | **2** |
+| Q | Lượt A | Lượt B (gốc c71848e) | Lượt B (sau sửa) | Loại bằng chứng B sau sửa |
+|---|---|---|---|---|
+| 1 | FAIL | PASS | PASS | Source code + ảnh thực tế |
+| 2 | PARTIAL | PARTIAL | NOT RUN | Source code đúng; runtime locale chưa kiểm thử (HT-5) |
+| 3 | FAIL | PASS | PASS | Source code + ảnh thực tế B-03 |
+| 4 | PARTIAL | PARTIAL | NOT RUN | Source code có media query; runtime 375/480/599px chưa kiểm thử (HT-6) |
+| 5 | FAIL | PASS | PASS | Source code + ảnh thực tế B-01 |
+| 6 | FAIL | PASS | PASS | Source code; hủy+đặt lại chưa kiểm thử runtime (HT-8,HT-10) |
+| 7 | PASS | PASS | PASS | Source code; cancel-không-gửi-request chưa kiểm thử runtime (HT-7) |
+| 8 | FAIL | PASS | PASS | Source code + ảnh thực tế B-02 |
+| 9 | PASS | PASS | PASS | Source code + git diff + ảnh thực tế B-02 |
+| 10 | FAIL | PASS | PASS | Source code + ảnh thực tế B-02 |
+| 11 | PASS | PASS | PASS | Source code + ảnh thực tế B-01, B-02, B-03 |
+| 12 | PASS | PASS | PASS | Source code |
+| **PASS** | **4** | **10** | **10** | |
+| **FAIL** | **6** | **0** | **0** | |
+| **PARTIAL** | **2** | **2** | **0** | |
+| **NOT RUN** | **0** | **0** | **2** (Q2, Q4) | |
 
 ### Danh sách lỗi đã sửa
 
